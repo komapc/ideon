@@ -251,7 +251,7 @@ def main():
     shutil.copy(TPL / "og.png", DOCS / "og.png")
     for name in ("favicon.svg", "favicon.ico", "apple-touch-icon.png"):
         shutil.copy(TPL / name, DOCS / name)
-    for f in TPL.glob("google*.html"):  # Search Console ownership file: must stay at the site root forever
+    for f in [*TPL.glob("google*.html"), *TPL.glob("yandex_*.html")]:  # Search Console / Yandex Webmaster ownership files: must stay at the site root forever
         shutil.copy(f, DOCS / f.name)
     shutil.copy(TPL / "404.html", DOCS / "404.html")  # GitHub Pages serves it, with status 404, for any missing path
     # The root is a language picker, not a redirect: it is the x-default of the home pages and canonical to itself.
